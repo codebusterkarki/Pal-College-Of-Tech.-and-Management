@@ -2497,6 +2497,59 @@ html[lang="hi"] .hero-title {
   transform: scale(1.04);
 }
 
+/* =========================================================
+   Heading and subheading fonts
+   Headings: Times New Roman. Subheadings: Roboto.
+   Hindi text falls back to the Devanagari fonts already loaded in index.html.
+   ========================================================= */
+h1,
+h2,
+.hero-title,
+.section-title,
+.stats-title,
+.video-title,
+.callback-header h2,
+.location-intro h2,
+.lang-title,
+.ach-title {
+  font-family: "Times New Roman", Times, "Noto Serif Devanagari", serif;
+}
+
+h3,
+h4,
+.course-subtitle,
+.course-body h3,
+.step-card h3,
+.location-card h3,
+.site-footer h4,
+.ach-name,
+.faq-item summary {
+  font-family: Roboto, "Noto Sans Devanagari", sans-serif;
+}
+
+/* Our Achievers title: larger, with the same gold underline as the recruiter title */
+.ach-title {
+  font-size: 2.4rem;
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+
+.ach-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 3px;
+  background: var(--gold, #feba55);
+}
+
+/* Our Companies Recruiter List: Times New Roman */
+.ach-logo-title {
+  font-family: "Times New Roman", Times, "Noto Serif Devanagari", serif;
+}
+
 .event-caption {
   position: absolute;
   bottom: 0.75rem;
