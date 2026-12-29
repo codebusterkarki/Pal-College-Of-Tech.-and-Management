@@ -1,1081 +1,1470 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pal College of Technology &amp; Management | Admissions 2027</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PCTM  of Technology &amp; Management | Admissions 2027</title>
 
-  <!-- Google Fonts: Instrument Serif & Roboto -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,700&display=swap"
-    rel="stylesheet"
-  />
+    <!-- Fonts: Roboto (Latin) and Noto Devanagari (Hindi) from Google Fonts; Times New Roman is a system font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <!-- BEGIN: MainHeader -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-link" href="#">
-        <img
-          src="assets/logo.png"
-          alt="Pal College of Technology &amp; Management"
-          class="brand-logo"
-        />
-        <span class="brand-text">
-          <span class="brand-title">PAL COLLEGE</span>
-          <span class="brand-subtitle">OF TECHNOLOGY &amp; MANAGEMENT</span>
-          <span class="brand-divider" aria-hidden="true"></span>
-          <span class="brand-affiliation">AFFILIATED TO KUMAUN UNIVERSITY &amp; AICTE</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#admissions-process">Admissions</a>
-        <a href="#courses">Courses</a>
-        <a href="#campus-life">Campus Life</a>
-        <a href="#faq">FAQ</a>
-        <a href="#faq">Gallary</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="header-cta">
-          <a class="btn btn-gold btn-sm" href="#enquiry-form">Enquire for 2027&nbsp;→</a>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- BEGIN: LanguageCoursePopup -->
+    <div
+      id="lang-modal"
+      class="lang-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="popup-title"
+    >
+      <div class="lang-card">
+        <!-- Step 1: language -->
+        <div id="lang-step-1">
+          <p class="eyebrow">PCTM</p>
+          <h2 id="popup-title" class="lang-title">
+            Choose your language
+            <small>अपनी भाषा चुनें</small>
+          </h2>
+          <div class="lang-options">
+            <button type="button" class="lang-option" data-lang="en">
+              English
+            </button>
+            <button type="button" class="lang-option" data-lang="hi">
+              हिन्दी
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          class="mobile-nav-toggle"
-          id="mobile-nav-toggle"
-          aria-label="Toggle Navigation Menu"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path
-              d="M4 6h16M4 12h16M4 18h16"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-            ></path>
-          </svg>
-        </button>
+
+        <!-- Step 2: course and finance (optional) -->
+        <div id="lang-step-2" class="hidden">
+          <h2 class="lang-title" data-i18n="popup_course_title">
+            What are you interested in?
+          </h2>
+
+          <label
+            class="lang-label"
+            for="popup_course"
+            data-i18n="popup_course_label"
+            >Course</label
+          >
+          <select id="popup_course"></select>
+
+          <label
+            class="lang-label"
+            for="popup_finance"
+            data-i18n="popup_finance_label"
+            >Fee / Finance option</label
+          >
+          <select id="popup_finance"></select>
+
+          <div class="lang-actions">
+            <button
+              type="button"
+              class="btn-ghost"
+              id="popup-skip"
+              data-i18n="popup_skip"
+            >
+              Skip
+            </button>
+            <button
+              type="button"
+              class="btn btn-gold btn-sm"
+              id="popup-continue"
+              data-i18n="popup_continue"
+            >
+              Continue
+            </button>
+          </div>
+        </div>
       </div>
     </div>
+    <!-- END: LanguageCoursePopup -->
 
-    <nav class="mobile-nav hidden" id="mobile-nav" aria-label="Mobile Navigation">
-      <div class="container mobile-nav-inner">
-        <a href="#admissions-process">Admissions</a>
-        <a href="#courses">Courses</a>
-        <a href="#campus-life">Campus Life</a>
-        <a href="#faq">FAQ</a>
-        <a class="btn btn-gold btn-sm mobile-nav-cta" href="#enquiry-form">Enquire for 2027&nbsp;→</a>
-      </div>
-    </nav>
-  </header>
-  <!-- END: MainHeader -->
+    <!-- BEGIN: MainHeader -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="#">
+          <img
+            src="assets/logo.png"
+            alt="PCTM  of Technology &amp; Management"
+            class="brand-logo"
+          />
+          
+        </a>
 
-  <main>
-    <!-- BEGIN: HeroSection -->
-    <section class="hero-section">
-      <video
-        class="hero-bg-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="https://lh3.googleusercontent.com/aida-public/AB6AXuCtwdNay4Hl-U5s2aiXGj-EdqJ0pJuuuwzgIyDWR0yvf49b5a5q0xEZkPYNEzMi9X6z-9A_eXFSLMMy5AcxddqnfFfA-vEhJeE5YdZ9oiFElO5jIgkjeNLFxQC5yZA9HAGhO_B0bZQ1TU8A8LPL33LYEu-Q0l8YDZ8Gh5rl4YlSOtdTfP3qjrbVbbwsq2H1U1PDezCxXZRspBgM4rtvPHBXAOBklp4PKNAQTJjHUf2Q3qB1S06g59o"
-        aria-hidden="true"
-      >
-        <source src="assets/hero-video.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-overlay"></div>
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#admissions-process" data-i18n="nav_admissions"
+            >Admissions</a
+          >
+          <a href="#courses" data-i18n="nav_courses">Courses</a>
+          <a href="#campus-life" data-i18n="nav_campus">Campus Life</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+          <a
+            href="#events-gallery"
+            data-i18n="nav_gallery"
+            >Gallery</a
+          >
+        </nav>
 
-      <div class="container hero-content-wrap">
-        <div class="hero-grid">
-          <!-- Left Hero Content Column -->
-          <div class="hero-left">
-            <div class="hero-badge">
-              <span class="pulse-dot"></span>
-              <span>PAL COLLEGE, HALDWANI</span>
-              <span class="badge-sep">|</span>
-              <span>2027 ENQUIRIES</span>
-            </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="lang-toggle-btn"
+            id="lang-toggle"
+            aria-label="Switch language"
+          >
+            हिन्दी
+          </button>
 
-            <h1 class="hero-title">
-              Your next step starts
-              <br>
-              <span class="hero-highlight">right here.</span>
-            </h1>
-
-            <p class="hero-subtitle">
-              Thinking about college? Tell us what you're interested in. We'll help you understand
-              the courses, scholarships, and what to do next.
-            </p>
-
-            <div class="affiliation-row">
-              <div class="ku-badge">KU</div>
-              <p class="affiliation-text">
-                <strong>Affiliated with</strong> Kumaun University, Nainital &amp; Approved by
-                Government Boards
-              </p>
-            </div>
-
-            <div class="hero-actions">
-              <a class="btn btn-gold btn-lg" href="#enquiry-form">
-                Talk to admissions <span class="arrow-up-right">↗</span>
-              </a>
-              <div class="call-box">
-                <span class="call-label">Or call admissions</span>
-                <a class="call-number" href="tel:+916395054442">+91 63950 54442</a>
-              </div>
-            </div>
+          <div class="header-cta">
+            <a
+              class="btn btn-gold btn-sm"
+              href="#enquiry-form"
+              data-i18n="enquire_cta"
+              >Enquire for 2027 →</a
+            >
           </div>
+          <button
+            type="button"
+            class="mobile-nav-toggle"
+            id="mobile-nav-toggle"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 6h16M4 12h16M4 18h16"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-          <!-- Right Hero Callback Form -->
-          <div class="hero-right" id="enquiry-form">
-            <div class="callback-card">
-              <div class="callback-header">
-                <span class="eyebrow">ADMISSIONS 2027</span>
-                <h2>Request a Callback</h2>
-                <p>Share a few details and our admissions team will guide you.</p>
+      <nav
+        class="mobile-nav hidden"
+        id="mobile-nav"
+        aria-label="Mobile Navigation"
+      >
+        <div class="container mobile-nav-inner">
+          <a href="#admissions-process" data-i18n="nav_admissions"
+            >Admissions</a
+          >
+          <a href="#courses" data-i18n="nav_courses">Courses</a>
+          <a href="#campus-life" data-i18n="nav_campus">Campus Life</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+          <a
+          href="#events-gallery"
+          data-i18n="nav_gallery"
+          >Gallery</a>
+          <a
+            class="btn btn-gold btn-sm mobile-nav-cta"
+            href="#enquiry-form"
+            data-i18n="enquire_cta"
+            > Enquire for 2027 →</a
+          >
+        </div>
+      </nav>
+    </header>
+    <!-- END: MainHeader -->
+
+    <main>
+      <!-- BEGIN: HeroSection -->
+      <section class="hero-section">
+        <!-- Hero background image (decorative); scales to cover the hero at every screen size -->
+        <img
+          class="hero-bg-image"
+          src="assets/herosection.png"
+          alt=""
+          aria-hidden="true"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content-wrap">
+          <div class="hero-grid">
+            <!-- Left Hero Content Column -->
+            <div class="hero-left">
+              <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>PCTM , HALDWANI</span>
+                <span class="badge-sep">|</span>
+                <span>2027 ENQUIRIES</span>
               </div>
 
-              <form id="admissions-form" class="callback-form">
-                <div class="form-group">
-                  <label for="student_name">Full Name <span class="required">*</span></label>
-                  <input
-                    id="student_name"
-                    name="student_name"
-                    type="text"
-                    placeholder="Enter your name"
-                    required
-                  />
+              <h1 class="hero-title">
+                <span data-i18n="hero_line1">Your next step starts</span>
+                <br />
+                <span class="hero-highlight" data-i18n="hero_line2"
+                  >right here.</span
+                >
+              </h1>
+
+              <p class="hero-subtitle" data-i18n="hero_subtitle">
+                Thinking about college? Tell us what you're interested in. We'll
+                help you understand the courses, scholarships, and what to do
+                next.
+              </p>
+
+              <div class="affiliation-row">
+                <div class="ku-badge">
+                  <img src="assets/KUlogo.png" alt="" />
+                </div>
+                <br />
+                <p class="affiliation-text">
+                  Affiliated with <strong> Kumaun University </strong>, Nainital
+                  &amp; Approved by Government Boards
+                </p>
+              </div>
+
+              <div class="hero-actions">
+                <a class="btn btn-gold btn-lg" href="#enquiry-form">
+                  <span data-i18n="talk_admissions">Talk to admissions</span>
+                  <span class="arrow-up-right">↗</span>
+                </a>
+                <div class="call-box">
+                  <span class="call-label" data-i18n="call_admissions"
+                    >Or call admissions</span
+                  >
+                  <a class="call-number" href="tel:+916395054442"
+                    >+91 63950 54442</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero Callback Form -->
+            <div class="hero-right" id="enquiry-form">
+              <div class="callback-card">
+                <div class="callback-header">
+                  <span class="eyebrow">ADMISSIONS 2027</span>
+                  <h2 data-i18n="form_title">Request a Callback</h2>
+                  <p>
+                    Share a few details and our admissions team will guide you.
+                  </p>
                 </div>
 
-                <div class="form-row-2">
+                <form id="admissions-form" class="callback-form">
                   <div class="form-group">
-                    <label for="student_phone">Mobile Number <span class="required">*</span></label>
-                    <div class="phone-input-wrap">
-                      <span class="phone-prefix">+91</span>
+                    <label for="student_name">
+                      <span data-i18n="form_name">Full Name</span>
+                      <span class="required">*</span>
+                    </label>
+                    <input
+                      id="student_name"
+                      name="student_name"
+                      type="text"
+                      placeholder="Enter your name"
+                      data-i18n-placeholder="ph_name"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="student_phone">
+                        <span data-i18n="form_mobile">Mobile Number</span>
+                        <span class="required">*</span>
+                      </label>
+                      <div class="phone-input-wrap">
+                        <span class="phone-prefix">+91</span>
+                        <input
+                          id="student_phone"
+                          name="student_phone"
+                          type="tel"
+                          pattern="[0-9]{10}"
+                          placeholder="9876543210"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="student_email">
+                        <span data-i18n="form_email">Email</span>
+                        <span class="optional" data-i18n="form_optional"
+                          >(Optional)</span
+                        >
+                      </label>
                       <input
-                        id="student_phone"
-                        name="student_phone"
-                        type="tel"
-                        pattern="[0-9]{10}"
-                        placeholder="9876543210"
-                        required
+                        id="student_email"
+                        name="student_email"
+                        type="email"
+                        placeholder="name@email.com"
                       />
                     </div>
                   </div>
 
                   <div class="form-group">
-                    <label for="student_email">
-                      Email <span class="optional">(Optional)</span>
+                    <label for="student_course">
+                      <span data-i18n="form_course">Course Interested In</span>
+                      <span class="required">*</span>
                     </label>
-                    <input
-                      id="student_email"
-                      name="student_email"
-                      type="email"
-                      placeholder="name@email.com"
-                    />
+                    <select id="student_course" name="student_course" required>
+                      <option
+                        value=""
+                        disabled
+                        selected
+                        data-i18n="select_course"
+                      >
+                        Select a course
+                      </option>
+                      <option value="BCA - Computer Applications">
+                        BCA - Computer Applications
+                      </option>
+                      <option value="BBA - Business Administration">
+                        BBA - Business Administration
+                      </option>
+                      <option value="B.Com (Hons) - Commerce">
+                        B.Com (Hons) - Commerce
+                      </option>
+                      <option value="B.Sc Biotechnology">
+                        B.Sc - Biotechnology
+                      </option>
+                      <option value="B.Ed - Education">B.Ed - Education</option>
+                      <option value="BHM - Hotel Management">
+                        BHM - Hotel Management
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="student_finance">
+                      <span data-i18n="form_finance">Fee / Finance Option</span>
+                      <span class="optional" data-i18n="form_optional"
+                        >(Optional)</span
+                      >
+                    </label>
+                    <select id="student_finance" name="student_finance">
+                      <option
+                        value=""
+                        disabled
+                        selected
+                        data-i18n="select_finance"
+                      >
+                        Choose an option
+                      </option>
+                      <option value="Full payment" data-i18n="fin_full">
+                        Full payment
+                      </option>
+                      <option value="Instalments" data-i18n="fin_inst">
+                        Instalments
+                      </option>
+                      <option
+                        value="Scholarship / concession"
+                        data-i18n="fin_schol"
+                      >
+                        Scholarship / concession
+                      </option>
+                      <option value="Education loan" data-i18n="fin_loan">
+                        Education loan
+                      </option>
+                      <option value="Not sure yet" data-i18n="fin_unsure">
+                        Not sure yet
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="student_query">
+                      <span data-i18n="form_query">Your Question</span>
+                      <span class="optional" data-i18n="form_optional"
+                        >(Optional)</span
+                      >
+                    </label>
+                    <textarea
+                      id="student_query"
+                      name="student_query"
+                      rows="2"
+                      placeholder="What would you like to know?"
+                      data-i18n-placeholder="ph_query"
+                    ></textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-gold btn-full">
+                    <span data-i18n="form_submit">Send enquiry</span>
+                    <span>↗</span>
+                  </button>
+
+                  <p class="form-footnote" data-i18n="form_privacy">
+                    Your details will be shared securely with the PCTM 
+                    admissions team.
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: HeroSection -->
+
+      <!-- BEGIN: ReassuranceBanner -->
+      <aside class="reassurance-banner">
+        <div class="container banner-inner">
+          <div class="banner-message">
+            <span class="navy-dot"></span>
+            <span>
+              Choosing a college is a big decision.
+              <strong>We're happy to help you talk it through.</strong>
+            </span>
+          </div>
+          <a class="banner-link" href="#admissions-process"
+            >How admission works →</a
+          >
+        </div>
+      </aside>
+      <!-- END: ReassuranceBanner -->
+
+      <!-- BEGIN: AdmissionProcess -->
+      <section class="section section-white" id="admissions-process">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <span class="eyebrow">ADMISSION PROCESS</span>
+              <h2 class="section-title max-w-xl" data-i18n="process_title">
+                From enquiry to enrolment in four simple steps.
+              </h2>
+            </div>
+
+            <div class="process-cta-side">
+              <a
+                class="btn-whatsapp-pill"
+                href="https://wa.me/916395054442?text=Hi%2C%20I%20am%20interested%20in%20admissions%20process"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="wa-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.145-.537-1.745-.722-2.871-2.483-2.958-2.6-.087-.116-.708-.941-.708-1.794s.448-1.273.607-1.446c.159-.174.346-.217.462-.217l.332.007c.101.005.246-.039.376.275.145.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.174.45 1.034 1.157 1.663.91.808 1.677 1.057 1.914 1.173.237.116.376.101.516-.058.14-.159.601-.701.761-.941.159-.24.318-.202.535-.116.217.087 1.373.647 1.609.765.236.118.393.176.451.275.058.099.058.572-.086.977z"
+                  ></path>
+                </svg>
+                <span>Chat with Admissions</span>
+              </a>
+              <p class="section-desc">
+                Start with a question. Our admissions team can help with course
+                choice, eligibility, fees, and your visit to campus.
+              </p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-number">01</div>
+              <h3>Enquire or Apply</h3>
+              <p>
+                Fill the enquiry form or call our admission helpline — it takes
+                under a minute.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">02</div>
+              <h3>Free Counselling Call</h3>
+              <p>
+                A counsellor helps you pick the right course and explains fees,
+                eligibility, and scholarships.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">03</div>
+              <h3>Campus Visit &amp; Documents</h3>
+              <p>
+                Visit the campus in Haldwani, meet faculty, and complete
+                document verification.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">04</div>
+              <h3>Confirm Your Seat</h3>
+              <p>
+                Complete admission formalities and begin your journey at PAL
+                College.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- END: AdmissionProcess -->
+
+      <!-- BEGIN: AchieversAndRecruiters -->
+    <section class="section section-white ach-section" id="achievers">
+      <div class="ach-block">
+        <h2 class="ach-title"><span>Our</span> <em>Achievers</em></h2>
+        <div class="ach-marquee ach-marquee-students">
+          <div class="ach-viewport">
+            <div class="ach-track ach-track-students">
+          <div class="ach-group">
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="assets/students/RaviKumar.png" alt="Photo of Ravi Kumar" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Ravi Kumar</h4>
+              <p class="ach-prog">BHM</p>
+              <div class="ach-logo"><img src="assets/Company/Jaypee.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="assets/students/AjayArya.png" alt="Photo of Ajay Arya" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Ajay Arya</h4>
+              <p class="ach-prog">BHM</p>
+              <div class="ach-logo"><img src="assets/Company/Jaypee.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="assets/students/lalit.png" alt="Photo of Lalit Bisht" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Lalit Bisht</h4>
+              <p class="ach-prog">DHM</p>
+              <div class="ach-logo"><img src="assets/Company/Marriot.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="assets/students/HarshitaRajpoot.png" alt="Photo of Harshita Rajpoot" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Harshita Rajpoot</h4>
+              <p class="ach-prog">BHM</p>
+              <div class="ach-logo"><img src="assets/Company/Jaypee.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="assets/students/Jyotika.png" alt="Photo of Jyotika Bisht" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Jyotika Bisht</h4>
+              <p class="ach-prog">Bsc. Biotech. </p> <p class="ach-pkg">₹7.2 LPA </p>
+              <div class="ach-logo"><img src="assets/Company/PlanetSpark.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="./assets/students/Nisha Kanyal.jpeg" alt="Photo of Kartik Agarwal" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Kartik Agarwal</h4>
+              <p class="ach-prog">BBA</p><p class="ach-pkg">₹7 LPA</p>
+              <div class="ach-logo"><img src="assets/Company/Mavericks.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="./assets/students/Kashish Joshi.png" alt="Photo of Kashish Joshi" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Kashish Joshi</h4>
+              <p class="ach-prog">Bsc. Biotech.</p><p class="ach-pkg">₹7 LPA</p>
+              <div class="ach-logo"><img src="assets/Company/Mavericks.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="./assets/students/Neha Bankoti.png" alt="Photo of Neha Bankoti" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Neha Bankoti</h4>
+              <p class="ach-prog">BBA</p><p class="ach-pkg">₹7 LPA</p>
+              <div class="ach-logo"><img src="assets/Company/Mavericks.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+         
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="./assets/students/Divyanshi.png" alt="Photo of Divyanshi Sharma" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Divyanshi Sharma</h4>
+              <p class="ach-prog">BBA</p><p class="ach-pkg">₹8 LPA</p>
+              <div class="ach-logo"><img src="assets/Company/Ethera.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="./assets/students/Isha Gariya.png" alt="Photo of Divyanshi Sharma" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Divyanshi Sharma</h4>
+              <p class="ach-prog">BBA</p><p class="ach-pkg">₹8 LPA</p>
+              <div class="ach-logo"><img src="assets/Company/Mavericks.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="./assets/students/Chitali Pathak.png" alt="Photo of Divyanshi Sharma" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Chaitali Pathak</h4>
+              <p class="ach-prog">BBA</p><p class="ach-pkg">₹7 LPA</p>
+              <div class="ach-logo"><img src="assets/Company/Mavericks.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="ach-card">
+            <div class="ach-photo">
+              <span class="ach-shape ach-shape-blue-l" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-gold" aria-hidden="true"></span>
+              <span class="ach-shape ach-shape-blue-r" aria-hidden="true"></span>
+              <img src="assets/students/GarimaTragi.png" alt="Photo of Garima Taragi" loading="lazy">
+            </div>
+            <div class="ach-body">
+              <h4 class="ach-name">Garima Taragi</h4>
+              <p class="ach-prog">BBA</p><p class="ach-pkg">₹8 LPA</p>
+              <div class="ach-logo"><img src="assets/Company/Ethera.png" alt="Recruiting company logo" loading="lazy"></div>
+            </div>
+          </article>
+          </div>
+         
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ach-block">
+        <h3 class="ach-logo-title">Our Companies Recruiter List</h3>
+        <div class="ach-marquee ach-marquee-logos">
+          <div class="ach-viewport">
+            <div class="ach-track ach-track-logos">
+              <div class="ach-group"><div class="ach-logo-item"><img src="" alt="Deloitte" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/GingerHotels.png" alt="Ginger Hotels" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Radisson.png" alt="Radisson Blu" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/ITChotels.png" alt="ITC Hotels" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/TheLeela.png" alt="The Leela" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/TaTa.png" alt="TCS" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Cognizant.png" alt="Cognizant" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/AxisBank.png" alt="Axis Bank" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/ITCLimited.png" alt="ITC Limited" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/IDFC.png" alt="IDFC Bank" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/InduslndBank.png" alt="IndusInd Bank" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/TheRoseate.png" alt="The Roseate" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/AdityaBirla.png" alt="Aditya Birla Capital" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/AON.png" alt="AON" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/MyCaptain.png" alt="mycaptain" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Canon.png" alt="Canon" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/JwMarriot.png" alt="JW Marriott" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/HayattRegency.png" alt="Hyatt Regency" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/RoyalCaribbean.png" alt="Royal Caribbean" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/LewisBerge.png" alt="Lewis Berger" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Fernsnpetals.png" alt="Ferns N Petals" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/HCL.png" alt="HCL" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/HDFC.png" alt="HDFC Bank" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Hyundai.png" alt="Hyundai" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Airtel.png" alt="Airtel" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Policybazaar.png" alt="PolicyBazaar" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Dr.Reddy's.png" alt="Dr. Reddy&#x27;s" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/SunPharma.png" alt="Sun Pharma" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Digitalfinancial.png" alt="Digitech Financial Solutions" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Hero.png" alt="Hero" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/infosys.png" alt="Infosys" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Mavericks" alt="Mavericks" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Jaypee.png" alt="Jaypee" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/PlanetSpark.png" alt="PlanetSpark" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Corizo.png" alt="Corizo" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Ethera.png" alt="Ethera" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Marriot.png" alt="Marriot" loading="lazy"></div>
+              <div class="ach-logo-item"><img src="assets/Company/Meredian.png" alt="Meredian" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: AchieversAndRecruiters -->
+
+      <!-- BEGIN: CoursesSection -->
+      <section class="section section-slate border-top-indigo" id="courses">
+        <div class="container">
+          <div class="section-header-split mb-12">
+            <div>
+              <span class="eyebrow">COURSES AT PCTM </span>
+              <h2 class="section-title" data-i18n="courses_title">
+                Find a subject you want to follow.
+              </h2>
+            </div>
+            <p class="section-desc">
+              Take a look at programmes offered at PCTM , then ask us for
+              current details about the course that interests you.
+            </p>
+          </div>
+
+          <div class="courses-grid">
+            <!-- Course 1: BCA -->
+            <article class="course-card">
+              <div>
+                <div class="course-img-wrap">
+                  <img
+                    src="assets/BCA_lab.png"
+                    alt="Students in computer lab"
+                  />
+                  <span class="course-tag">Computing &amp; Technology</span>
+                </div>
+                <div class="course-body">
+                  <h3>BCA</h3>
+                  <p class="course-subtitle">Computer Applications</p>
+                  <p class="course-summary">
+                    Programming, databases, web technologies and the ideas
+                    behind useful software.
+                  </p>
+                  <div class="entry-guidance">
+                    <span class="guidance-label">ENTRY GUIDANCE:</span>
+                    10+2 with minimum 45% marks; any stream.
                   </div>
                 </div>
-
-                <div class="form-group">
-                  <label for="student_course">
-                    Course Interested In <span class="required">*</span>
-                  </label>
-                  <select id="student_course" name="student_course" required>
-                    <option value="" disabled selected>Select a course</option>
-                    <option value="BCA - Computer Applications">BCA - Computer Applications</option>
-                    <option value="BBA - Business Administration">BBA - Business Administration</option>
-                    <option value="B.Com (Hons) - Commerce">B.Com (Hons) - Commerce</option>
-                    <option value="B.Sc Biotechnology">B.Sc - Biotechnology</option>
-                    <option value="B.Ed - Education">B.Ed - Education</option>
-                    <option value="BHM - Hotel Management">BHM - Hotel Management</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="student_query">
-                    Your Question <span class="optional">(Optional)</span>
-                  </label>
-                  <textarea
-                    id="student_query"
-                    name="student_query"
-                    rows="2"
-                    placeholder="What would you like to know?"
-                  ></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-gold btn-full">
-                  Send enquiry <span>↗</span>
+              </div>
+              <div class="course-footer">
+                <a
+                  href="#enquiry-form"
+                  data-course="BCA - Computer Applications"
+                  >Course details →</a
+                >
+                <button
+                  type="button"
+                  data-whatsapp-topic="BCA Computer Applications"
+                >
+                  Ask about it
                 </button>
+              </div>
+            </article>
 
-                <p class="form-footnote">
-                  Your details will be shared securely with the PAL College admissions team.
-                </p>
-              </form>
-            </div>
+            <!-- Course 2: BBA -->
+            <article class="course-card">
+              <div>
+                <div class="course-img-wrap">
+                  <img
+                    src="assets/bba.png"
+                    alt="Business students discussion"
+                  />
+                  <span class="course-tag">Business &amp; Management</span>
+                </div>
+                <div class="course-body">
+                  <h3>BBA</h3>
+                  <p class="course-subtitle">Business Administration</p>
+                  <p class="course-summary">
+                    A grounding in business, marketing, finance and working with
+                    people.
+                  </p>
+                  <div class="entry-guidance">
+                    <span class="guidance-label">ENTRY GUIDANCE:</span>
+                    10+2 with minimum 45% marks; any stream.
+                  </div>
+                </div>
+              </div>
+              <div class="course-footer">
+                <a
+                  href="#enquiry-form"
+                  data-course="BBA - Business Administration"
+                  >Course details →</a
+                >
+                <button
+                  type="button"
+                  data-whatsapp-topic="BBA Business Administration"
+                >
+                  Ask about it
+                </button>
+              </div>
+            </article>
+
+            <!-- Course 3: B.Com (Hons) -->
+            <article class="course-card">
+              <div>
+                <div class="course-img-wrap">
+                  <img
+                    src="assets/bcom.png"
+                    alt="Commerce and accounting lecture"
+                  />
+                  <span class="course-tag">Commerce &amp; Finance</span>
+                </div>
+                <div class="course-body">
+                  <h3>B.Com (Hons)</h3>
+                  <p class="course-subtitle">Commerce</p>
+                  <p class="course-summary">
+                    Build your understanding of accounting, taxation, business
+                    and finance.
+                  </p>
+                  <div class="entry-guidance">
+                    <span class="guidance-label">ENTRY GUIDANCE:</span>
+                    10+2 with minimum 45% marks (English as a subject).
+                  </div>
+                </div>
+              </div>
+              <div class="course-footer">
+                <a href="#enquiry-form" data-course="B.Com (Hons) - Commerce"
+                  >Course details →</a
+                >
+                <button type="button" data-whatsapp-topic="B.Com Hons Commerce">
+                  Ask about it
+                </button>
+              </div>
+            </article>
+
+            <!-- Course 4: B.Sc Biotechnology -->
+            <article class="course-card">
+              <div>
+                <div class="course-img-wrap">
+                  <img
+                    src="assets/biotech.png"
+                    alt="Biotechnology laboratory experiment"
+                  />
+                  <span class="course-tag">Science &amp; Research</span>
+                </div>
+                <div class="course-body">
+                  <h3>B.Sc</h3>
+                  <p class="course-subtitle">Biotechnology</p>
+                  <p class="course-summary">
+                    Explore biology, microbiology and the sciences of living
+                    systems.
+                  </p>
+                  <div class="entry-guidance">
+                    <span class="guidance-label">ENTRY GUIDANCE:</span>
+                    10+2 with PCB, minimum 45% marks.
+                  </div>
+                </div>
+              </div>
+              <div class="course-footer">
+                <a href="#enquiry-form" data-course="B.Sc Biotechnology"
+                  >Course details →</a
+                >
+                <button type="button" data-whatsapp-topic="B.Sc Biotechnology">
+                  Ask about it
+                </button>
+              </div>
+            </article>
+
+            <!-- Course 5: B.Ed -->
+            <article class="course-card">
+              <div>
+                <div class="course-img-wrap">
+                  <img
+                    src="assets/B.ed.png"
+                    alt="Education students in group study"
+                  />
+                  <span class="course-tag">Education &amp; Teaching</span>
+                </div>
+                <div class="course-body">
+                  <h3>B.Ed</h3>
+                  <p class="course-subtitle">Education</p>
+                  <p class="course-summary">
+                    Prepare for the work of teaching and supporting learners in
+                    the classroom.
+                  </p>
+                  <div class="entry-guidance">
+                    <span class="guidance-label">ENTRY GUIDANCE:</span>
+                    Bachelor's degree with minimum 50% marks; confirm current
+                    criteria.
+                  </div>
+                </div>
+              </div>
+              <div class="course-footer">
+                <a href="#enquiry-form" data-course="B.Ed - Education"
+                  >Course details →</a
+                >
+                <button type="button" data-whatsapp-topic="B.Ed Education">
+                  Ask about it
+                </button>
+              </div>
+            </article>
+
+            <!-- Course 6: BHM -->
+            <article class="course-card">
+              <div>
+                <div class="course-img-wrap">
+                  <img src="assets/HM.png" alt="Hospitality training class" />
+                  <span class="course-tag">Hospitality &amp; Service</span>
+                </div>
+                <div class="course-body">
+                  <h3>BHM / DHM</h3>
+                  <p class="course-subtitle">Hotel Management</p>
+                  <p class="course-summary">
+                    Learn about food, guest service and the day-to-day work of
+                    hospitality.
+                  </p>
+                  <div class="entry-guidance">
+                    <span class="guidance-label">ENTRY GUIDANCE:</span>
+                    10+2 with minimum 45% marks; any stream.
+                  </div>
+                </div>
+              </div>
+              <div class="course-footer">
+                <a href="#enquiry-form" data-course="BHM - Hotel Management"
+                  >Course details →</a
+                >
+                <button
+                  type="button"
+                  data-whatsapp-topic="BHM Hotel Management"
+                >
+                  Ask about it
+                </button>
+              </div>
+            </article>
           </div>
-        </div>
-      </div>
-    </section>
-    <!-- END: HeroSection -->
 
-    <!-- BEGIN: ReassuranceBanner -->
-    <aside class="reassurance-banner">
-      <div class="container banner-inner">
-        <div class="banner-message">
-          <span class="navy-dot"></span>
-          <span>
-            Choosing a college is a big decision.
-            <strong>We're happy to help you talk it through.</strong>
-          </span>
-        </div>
-        <a class="banner-link" href="#admissions-process">How admission works →</a>
-      </div>
-    </aside>
-    <!-- END: ReassuranceBanner -->
-
-    <!-- BEGIN: AdmissionProcess -->
-    <section class="section section-white" id="admissions-process">
-      <div class="container">
-        <div class="section-header-split">
-          <div>
-            <span class="eyebrow">ADMISSION PROCESS</span>
-            <h2 class="section-title max-w-xl">
-              From enquiry to enrolment in four simple steps.
-            </h2>
-          </div>
-
-          <div class="process-cta-side">
-            <a
-              class="btn-whatsapp-pill"
-              href="https://wa.me/916395054442?text=Hi%2C%20I%20am%20interested%20in%20admissions%20process"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="wa-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.145-.537-1.745-.722-2.871-2.483-2.958-2.6-.087-.116-.708-.941-.708-1.794s.448-1.273.607-1.446c.159-.174.346-.217.462-.217l.332.007c.101.005.246-.039.376.275.145.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.174.45 1.034 1.157 1.663.91.808 1.677 1.057 1.914 1.173.237.116.376.101.516-.058.14-.159.601-.701.761-.941.159-.24.318-.202.535-.116.217.087 1.373.647 1.609.765.236.118.393.176.451.275.058.099.058.572-.086.977z"
-                ></path>
-              </svg>
-              <span>Chat with Admissions</span>
-            </a>
-            <p class="section-desc">
-              Start with a question. Our admissions team can help with course choice, eligibility,
-              fees, and your visit to campus.
-            </p>
-          </div>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-number">01</div>
-            <h3>Enquire or Apply</h3>
-            <p>Fill the enquiry form or call our admission helpline — it takes under a minute.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-number">02</div>
-            <h3>Free Counselling Call</h3>
-            <p>
-              A counsellor helps you pick the right course and explains fees, eligibility, and
-              scholarships.
-            </p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-number">03</div>
-            <h3>Campus Visit &amp; Documents</h3>
-            <p>Visit the campus in Haldwani, meet faculty, and complete document verification.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-number">04</div>
-            <h3>Confirm Your Seat</h3>
-            <p>Complete admission formalities and begin your journey at PAL College.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <!-- END: AdmissionProcess -->
-
-    <!-- BEGIN: CoursesSection -->
-    <section class="section section-slate border-top-indigo" id="courses">
-      <div class="container">
-        <div class="section-header-split mb-12">
-          <div>
-            <span class="eyebrow">COURSES AT PAL COLLEGE</span>
-            <h2 class="section-title">Find a subject you want to follow.</h2>
-          </div>
-          <p class="section-desc">
-            Take a look at programmes offered at PAL College, then ask us for current details about
-            the course that interests you.
+          <p class="courses-note">
+            * Eligibility shown here is a guide. Please confirm the latest
+            criteria with the college counsellors.
           </p>
         </div>
+      </section>
+      <!-- END: CoursesSection -->
 
-        <div class="courses-grid">
-          <!-- Course 1: BCA -->
-          <article class="course-card">
-            <div>
-              <div class="course-img-wrap">
+      <!-- BEGIN: WhyPalCollege -->
+      <section class="section section-white why-section">
+        <div class="container">
+          <div class="why-grid">
+            <div class="why-media">
+              <div class="why-image-frame">
                 <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoBjFq4O4dQd9RWdKAx0_Ms8oCQT_88ruCuND0sWrgnTPMyU1C1bYSAgU23Ce0Sjq1DrjUADLS9CPeCnK3Ljk6CjFmbBB3IIiTvvgqZG-HmY8NAd9EuoNEi5Op0ubN5KOpfP6nFnXCXlSp56e_5_GRVldCjoHGdSoJXaKREhRamoqBa-eFPOHKc0Isf4BwYoCktR2MiLXjnqYOUE73u8Zlwood7O_72Z4ODq9Fiy0"
-                  alt="Students in computer lab"
+                  src="assets/college mid image.png"
+                  alt="PCTM Haldwani Campus Grounds"
                 />
-                <span class="course-tag">Computing &amp; Technology</span>
               </div>
-              <div class="course-body">
-                <h3>BCA</h3>
-                <p class="course-subtitle">Computer Applications</p>
-                <p class="course-summary">
-                  Programming, databases, web technologies and the ideas behind useful software.
-                </p>
-                <div class="entry-guidance">
-                  <span class="guidance-label">ENTRY GUIDANCE:</span>
-                  10+2 with minimum 45% marks; any stream.
-                </div>
-              </div>
+              <div class="why-location-pill">PCTM | HALDWANI</div>
             </div>
-            <div class="course-footer">
-              <a href="#enquiry-form" data-course="BCA - Computer Applications">Course details →</a>
-              <button type="button" data-whatsapp-topic="BCA Computer Applications">
-                Ask about it
-              </button>
-            </div>
-          </article>
 
-          <!-- Course 2: BBA -->
-          <article class="course-card">
-            <div>
-              <div class="course-img-wrap">
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_0P3QPFWuhNf5Et_2r-rgFeilTFIqluhuzjzQW7sKvDzZ41HyMqIA_20kM5JERAgJRTxdLMKK6GPhVDnajCE6f7QnrkN-CNys3YTFhb_sjVnrxOMFC6jZ9bZc8yv6ZtJ9JyeM6uJrbiBZ7AWcTTLNGc_3E4Qx4-WAPFtDp8P8kvnJ7hhotubae3y8JLEkkfoUKgtpGrvbQu9cbELUtkHrBCnvuADlMG_s4MHPibs"
-                  alt="Business students discussion"
-                />
-                <span class="course-tag">Business &amp; Management</span>
-              </div>
-              <div class="course-body">
-                <h3>BBA</h3>
-                <p class="course-subtitle">Business Administration</p>
-                <p class="course-summary">
-                  A grounding in business, marketing, finance and working with people.
-                </p>
-                <div class="entry-guidance">
-                  <span class="guidance-label">ENTRY GUIDANCE:</span>
-                  10+2 with minimum 45% marks; any stream.
-                </div>
-              </div>
-            </div>
-            <div class="course-footer">
-              <a href="#enquiry-form" data-course="BBA - Business Administration">Course details →</a>
-              <button type="button" data-whatsapp-topic="BBA Business Administration">
-                Ask about it
-              </button>
-            </div>
-          </article>
-
-          <!-- Course 3: B.Com (Hons) -->
-          <article class="course-card">
-            <div>
-              <div class="course-img-wrap">
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-qX6WXYaIFBIjo9nNHpbeWPCd6hg7VM9thdkhaPcT-RrnpEfBE1Tetedpq_XNf0K4QcM93RBbitgE6tppztKE0fTgbCz_wsTSvw6Y2XKXVOj17cx16f-5HBfrPnD61W_ZURtswtBRKeHE25BedMzFh3z6m7TkFa-4QyNeWQdwX-zk0EQnDW262z0rVH_0F0uJx7G0Y_jOmH3YDZXX4LgHZW8z0-cRdEcnl44sx1E"
-                  alt="Commerce and accounting lecture"
-                />
-                <span class="course-tag">Commerce &amp; Finance</span>
-              </div>
-              <div class="course-body">
-                <h3>B.Com (Hons)</h3>
-                <p class="course-subtitle">Commerce</p>
-                <p class="course-summary">
-                  Build your understanding of accounting, taxation, business and finance.
-                </p>
-                <div class="entry-guidance">
-                  <span class="guidance-label">ENTRY GUIDANCE:</span>
-                  10+2 with minimum 45% marks (English as a subject).
-                </div>
-              </div>
-            </div>
-            <div class="course-footer">
-              <a href="#enquiry-form" data-course="B.Com (Hons) - Commerce">Course details →</a>
-              <button type="button" data-whatsapp-topic="B.Com Hons Commerce">Ask about it</button>
-            </div>
-          </article>
-
-          <!-- Course 4: B.Sc Biotechnology -->
-          <article class="course-card">
-            <div>
-              <div class="course-img-wrap">
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGLh9-t4LWukcFFmLcXTcg6pyDci15ukR9F80O7Cr4kc6p3nV2jWelKvV9vxOZlXXGE1lJOOtCgg-QATfRXl23R0CZt8Hvy8ZxIeYQ65XdOg-ip64GeWRFENEqwwLVG10WsJIvkvwyM5JQWxpuQNjf1_rH_vMRQrzo791l6eivICR_fx4jLPrmXOhm9U2ZrG1XWuA8naYGBeC8LgEI1WNDLqmhzTsTvuPstziLLfE"
-                  alt="Biotechnology laboratory experiment"
-                />
-                <span class="course-tag">Science &amp; Research</span>
-              </div>
-              <div class="course-body">
-                <h3>B.Sc</h3>
-                <p class="course-subtitle">Biotechnology</p>
-                <p class="course-summary">
-                  Explore biology, microbiology and the sciences of living systems.
-                </p>
-                <div class="entry-guidance">
-                  <span class="guidance-label">ENTRY GUIDANCE:</span>
-                  10+2 with PCB, minimum 45% marks.
-                </div>
-              </div>
-            </div>
-            <div class="course-footer">
-              <a href="#enquiry-form" data-course="B.Sc Biotechnology">Course details →</a>
-              <button type="button" data-whatsapp-topic="B.Sc Biotechnology">Ask about it</button>
-            </div>
-          </article>
-
-          <!-- Course 5: B.Ed -->
-          <article class="course-card">
-            <div>
-              <div class="course-img-wrap">
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9GnM-ZU3vADBC4pMjg9XGkWcVjP47BKYjeq0YPcSWUR7bMQqcmGNuDMbC1JAqhOFtFWU5ZQBIX8E1BvKL_K5G1VMrHI-DxmM4Jrz4NAh0KGe28RHCii2KIA_Z0B99DdzeINZJoQywr1pSU9bkHga8FqGQnwFmUa6sfkNv-639H2wW8yjBwOm3FhggN5nSZDi_Nz-od3WDZM04yfi_rlw4MDMIoQtXaFo6YpPSHgY"
-                  alt="Education students in group study"
-                />
-                <span class="course-tag">Education &amp; Teaching</span>
-              </div>
-              <div class="course-body">
-                <h3>B.Ed</h3>
-                <p class="course-subtitle">Education</p>
-                <p class="course-summary">
-                  Prepare for the work of teaching and supporting learners in the classroom.
-                </p>
-                <div class="entry-guidance">
-                  <span class="guidance-label">ENTRY GUIDANCE:</span>
-                  Bachelor's degree with minimum 50% marks; confirm current criteria.
-                </div>
-              </div>
-            </div>
-            <div class="course-footer">
-              <a href="#enquiry-form" data-course="B.Ed - Education">Course details →</a>
-              <button type="button" data-whatsapp-topic="B.Ed Education">Ask about it</button>
-            </div>
-          </article>
-
-          <!-- Course 6: BHM -->
-          <article class="course-card">
-            <div>
-              <div class="course-img-wrap">
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Aml7Ry4kMCr5rD3vvPzRRqiRr1CrvzZQ5pnE941YHkGLxp4b5sf_JAnMlntYZwB3q3bM5tVOPc-5Slz26xWiVGIHyLoWPm0O88mYCjn1nwx7lRjI9Wt8U4h0h6dKz2Fa7x6j_5YXEgLETMGg0FAupVB10H1ossuoNz3nXUr6w2Cer0xFu5NJRLGHgp46SwpFLtz1OcSKW4oaSSpD4quMCia39_WbS-LcD7RhoSQ"
-                  alt="Hospitality training class"
-                />
-                <span class="course-tag">Hospitality &amp; Service</span>
-              </div>
-              <div class="course-body">
-                <h3>BHM</h3>
-                <p class="course-subtitle">Hotel Management</p>
-                <p class="course-summary">
-                  Learn about food, guest service and the day-to-day work of hospitality.
-                </p>
-                <div class="entry-guidance">
-                  <span class="guidance-label">ENTRY GUIDANCE:</span>
-                  10+2 with minimum 45% marks; any stream.
-                </div>
-              </div>
-            </div>
-            <div class="course-footer">
-              <a href="#enquiry-form" data-course="BHM - Hotel Management">Course details →</a>
-              <button type="button" data-whatsapp-topic="BHM Hotel Management">Ask about it</button>
-            </div>
-          </article>
-        </div>
-
-        <p class="courses-note">
-          * Eligibility shown here is a guide. Please confirm the latest criteria with the college
-          counsellors.
-        </p>
-      </div>
-    </section>
-    <!-- END: CoursesSection -->
-
-    <!-- BEGIN: WhyPalCollege -->
-    <section class="section section-white why-section">
-      <div class="container">
-        <div class="why-grid">
-          <div class="why-media">
-            <div class="why-image-frame">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg9rDGpHHp1Z_dnBD1szl4fm-ShIhxZAWwpZsqYhmOUECmO5aqKLkbXtaUdMa4hJdkoFmaRgNvSVdQ-Qfv6N-fHH93WxrYb0ylX8WxVQS9GWReTp6UYU-9284PBiT-D_K3wJ4Gt7h6zfD9UkpVhw5bI8sZNyPvywUpyNXP3zqbkcjjSqCagNFu_jQj1Edtb9_P0dzpMewexpv9zf_x2RaDLrwGku4q5pBqNGt4S6dubv-1uFx2KoF0"
-                alt="Pal College Haldwani Campus Grounds"
-              />
-            </div>
-            <div class="why-location-pill">PAL COLLEGE | HALDWANI</div>
-          </div>
-
-          <div class="why-copy">
-            <span class="eyebrow">WHY PAL COLLEGE</span>
-            <h2 class="section-title leading-tight">
-              A college for the next part of your story.
-            </h2>
-            <p class="why-text">
-              Study in Haldwani, meet people from different places and work towards the career you
-              have in mind. PAL College brings teaching, campus life and career support together.
-            </p>
-            <div>
-              <a class="btn btn-navy" href="#enquiry-form">Get to know PAL College</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- END: WhyPalCollege -->
-
-    <!-- BEGIN: StatsSection -->
-    <section class="stats-section">
-      <div class="container">
-        <div class="stats-layout">
-          <div class="stats-intro-card">
-            <span class="eyebrow eyebrow-gold">PAL COLLEGE, AT A GLANCE</span>
-            <h2 class="stats-title">People, place and possibility.</h2>
-            <p class="stats-caption">Figures listed on the admissions website.</p>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-card">
-              <span class="stat-value">45+</span>
-              <span class="stat-label">Professors &amp; Mentors</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-value">2,500+</span>
-              <span class="stat-label">Graduates Placed</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-value">9</span>
-              <span class="stat-label">Acre Campus</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-value">16+</span>
-              <span class="stat-label">Years of Legacy</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-value">100%</span>
-              <span class="stat-label">Placement Assistance</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-value">12,000+</span>
-              <span class="stat-label">Strong Alumni Network</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- END: StatsSection -->
-
-    <!-- BEGIN: CampusVideoFeature -->
-    <section class="section section-light-gray" id="campus-life">
-      <div class="container">
-        <div class="video-feature-card">
-          <div class="video-feature-grid">
-            <div class="video-copy-box">
-              <span class="eyebrow eyebrow-gold">A CAMPUS FILM</span>
-              <h2 class="video-title">
-                Take a closer look <br />
-                <span class="video-title-accent">at PAL College.</span>
+            <div class="why-copy">
+              <span class="eyebrow">WHY PCTM </span>
+              <h2 class="section-title leading-tight">
+                A college for the next part of your story.
               </h2>
-              <p class="video-desc">
-                A short campus film from the PAL College YouTube channel. Press play when you're
-                ready to experience student life firsthand.
+              <p class="why-text">
+                Study in Haldwani, meet people from different places and work
+                towards the career you have in mind. PCTM  brings
+                teaching, campus life and career support together.
               </p>
-            </div>
-
-            <div class="video-player-col">
-              <div class="video-thumb-box" id="campus-video-trigger" role="button" tabindex="0">
-                <img
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-QLal2JLhs3AxhgsUJSyTvMUc_Sp9XjFx4yNf5yD_k0HDjWpthQj_jKWHzKK_IGPfKQilm1JxRLlPEKdC7SB3FdpVoGzxrDgtWzh3KhiZjQjlT2TKLGT7JcLxWheNS_Mv168ImX-LnV-M0PKDizVU6cNGMN0DbHzVv4_5wRhnnrQXwAjfDo8qCmqj61Kl2dGGxAXLDiGbzqB5Zf792oKx1mmL__VmHZHnF1QqmTs"
-                  alt="PAL College campus aerial view"
-                />
-                <div class="video-play-overlay">
-                  <button type="button" class="play-button" aria-label="Play video">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5v14l11-7z"></path>
-                    </svg>
-                  </button>
-                </div>
-                <div class="video-corner-badge">PAL COLLEGE</div>
+              <div>
+                <a class="btn btn-navy" href="#enquiry-form"
+                  >Get to know PCTM </a
+                >
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- END: CampusVideoFeature -->
+      </section>
+      <!-- END: WhyPalCollege -->
 
-    <!-- BEGIN: CampusLifeGalleries -->
-    <section class="section section-white">
-      <div class="container">
-        <div class="section-header-split mb-12">
-          <div>
-            <span class="eyebrow">A LOOK AROUND CAMPUS</span>
-            <h2 class="section-title">Classrooms, labs and life in between.</h2>
+      <!-- BEGIN: StatsSection -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="stats-layout">
+            <div class="stats-intro-card">
+              <span class="eyebrow eyebrow-gold">PCTM , AT A GLANCE</span>
+              <h2 class="stats-title">People, place and possibility.</h2>
+              <p class="stats-caption">
+                Figures listed on the admissions website.
+              </p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-value">45+</span>
+                <span class="stat-label">Professors &amp; Mentors</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">2,500+</span>
+                <span class="stat-label">Graduates Placed</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">10</span>
+                <span class="stat-label">Acre Campus</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">+18</span>
+                <span class="stat-label">Years of Legacy</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">Placement Assistance</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">12,000+</span>
+                <span class="stat-label">Strong Alumni Network</span>
+              </div>
+            </div>
           </div>
-          <p class="section-desc">
-            Some of the places and activities that make up a student's day at PAL College.
+        </div>
+      </section>
+      <!-- END: StatsSection -->
+
+      <!-- BEGIN: CampusVideoFeature -->
+<section class="section section-light-gray" id="campus-life">
+  <div class="container">
+    <div class="video-feature-card">
+      <div class="video-feature-grid">
+        <div class="video-copy-box">
+          <span class="eyebrow eyebrow-gold">A CAMPUS FILM</span>
+          <h2 class="video-title">
+            Take a closer look <br />
+            <span class="video-title-accent">at PCTM .</span>
+          </h2>
+          <p class="video-desc">
+            A short campus film from the PCTM  YouTube channel.
+            Press play when you're ready to experience student life
+            firsthand.
           </p>
         </div>
 
-        <div class="gallery-grid">
-          <div class="gallery-item gallery-tall">
-            <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSpUvGVtjepfdAO2RURnRASe9X2fC7jcCFBMrnWwlqzD_HjFcedM0-9SyKRMXzWWIl6Or6uScP-CZ6Nje4hAU_rAPzEp2OMX-qOEIl7BjS1EQfXU2HBN1230dlox3nGpfuSt58UaWYkDQoUydN-XXw9snN8guUfATN_VLr2fsJkBPdkTMB1LBpBeQkHe5OQYwe-Qui050ZM-Cxo1PFGcYOHc8yJbWqBVXceXxc3H9ngf06Rjl8ezoZ"
-              alt="Pal college campus view"
-            />
-            <div class="gallery-caption caption-lg">The PAL College campus</div>
-          </div>
-
-          <div class="gallery-stack">
-            <div class="gallery-item gallery-short">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-QjKhHQr9o5I5D_qx69FkX6dj6CEVykdD0FoPw5_duyboG7LG6VTMswwD5gz3yB77p8d3SDvrKQPIPpnOWx3tt9Rog5KZPA3C-svG-Vbg29736uAXi_9kIshAV_w6fpCV_vccFjr1Cwb6tye-NRNy2PB2LdkYTkUV9ZTYBmZeFPOF9-DzWQdbE9b24TZZYcywEFiPsWopFshWgVqpWk49lgZRWGTsJtv8bq-1HVRdD_mxPKS2KwmJ"
-                alt="Study time in library"
-              />
-              <div class="gallery-caption">Study time in the library</div>
-            </div>
-            <div class="gallery-item gallery-short">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzjqNhposB7TaVjvnRngGzL4rA-IaKQ49CLaKrtCaDYAebGYKG1Qxwz8o85PPPpPj_WGtDueku-di8oeOm4Xm9yW4UZ3rfqOs5FZkt69YuuLO5bA9bpEJ2gVIRFAVchoFXgvZr8eytWhGjeZ3yPKQPDjnLB9EHb32cIuBrjfBZapR2JkjDXlGZSmdHHg4h2t-_pREphr248k1WJISva4SqhIprneFeE5hnZs5UAY15_7u4kLiVCl_g"
-                alt="College cafeteria dining"
-              />
-              <div class="gallery-caption">The college canteen</div>
-            </div>
-          </div>
-
-          <div class="gallery-stack">
-            <div class="gallery-item gallery-short">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQSQiHkkvzZGmUpIbwPQ2OlNJomSoUUhpLqwxaDH3vbKCJRflQ9lDRL1Cs2_OpGkeJgdy5IhboeBmSpbdrx_ST6EqTtjlYm9SpQwLL9_e6XcGH0H6ViglTIudkAarqcqX6pq81d1QZgcUHHJX_LWDxrqZVU4gmabdbD9AGpTQvNuhHTPEvE6Ee32UXNgYQ4_Sgt4JBOV1kIo1zaIMl83UgZU-38yEeU8Fu0APfyzxdmy-lhjVyuKCm"
-                alt="Biotechnology practicals"
-              />
-              <div class="gallery-caption">Biotechnology practicals</div>
-            </div>
-            <div class="gallery-item gallery-short">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQiv7xwNBoMGM4Rx3X038fX8JKVmf9deKfRzQKJKfmjdEFGAk1C8auSQqwHIB6QtjK4yZm4MQIhGdJk_h34RzYYl_1gLyjZLdszZsHsOdQsJPdxWX-qCsxg_0vcuIBxBzaO93bPJ9oq3MXUru2dG2Uhbc_IspeGWPYk32Vz3Pe4cvXtflnMhrSFXzwZy8yKBZfG6jYo9FrzDnCHKFwT66Bom5PlI-xpZu_GivALPnWXzmui9RyAp6V"
-                alt="Sports ground games"
-              />
-              <div class="gallery-caption">Sports and time outdoors</div>
-            </div>
-          </div>
+        <div class="video-player-col">
+          <div class="video-thumb-box" id="campus-yt-player" data-video-id="sXIT4JBecQg">
+            <img src="assets/video cove.png"
+                 alt="PCTM  campus film">
+            <div class="video-play-overlay">
+              <button type="button" class="play-button" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </button>
         </div>
       </div>
-    </section>
-    <!-- END: CampusLifeGalleries -->
+    </div>
+  </div>
+</section>
 
-    <!-- BEGIN: PlacementRecruiters -->
-    <section class="placements-section">
-      <div class="container">
-        <div class="placements-header">
-          <div>
-            <span class="eyebrow eyebrow-gold">CAREER SUPPORT</span>
-            <h2 class="placements-title">Support for the step after college.</h2>
-          </div>
-          <p class="placements-desc">
-            PAL College provides placement assistance and links recruitment partners across several
-            industries.
-          </p>
-        </div>
+<!-- END: CampusVideoFeature -->
 
-        <div class="placement-metrics">
-          <div>
-            <span class="metric-value">100+</span>
-            <span class="metric-label">Recruitment partners</span>
-          </div>
-          <div>
-            <span class="metric-value">10+</span>
-            <span class="metric-label">Industry domains</span>
-          </div>
-          <div>
-            <span class="metric-value">100%</span>
-            <span class="metric-label">Placement assistance</span>
-          </div>
-        </div>
 
-        <div class="recruiters-grid">
-          <div class="recruiter-card">
-            <span class="recruiter-capitalvia">CapitalVia</span>
+      <!-- BEGIN: EventsAndSportsGallery -->
+      <section class="section section-slate" id="events-gallery">
+        <div class="container">
+          <div class="section-header-split mb-12">
+            <div>
+              <span class="eyebrow">EVENTS AND SPORTS</span>
+              <h2 class="section-title">Celebrations, competitions and team spirit.</h2>
+            </div>
+            <p class="section-desc">Moments from annual functions, cultural programmes and sports events at PCTM.</p>
           </div>
-          <div class="recruiter-card">
-            <span class="recruiter-grant">Grant Thornton</span>
-          </div>
-          <div class="recruiter-card">
-            <span class="recruiter-decathlon">DECATHLON</span>
-          </div>
-          <div class="recruiter-card">
-            <span class="recruiter-eazydiner">eazydiner</span>
-          </div>
-          <div class="recruiter-card">
-            <span class="recruiter-edukyu">EduKyu</span>
-          </div>
-          <div class="recruiter-card">
-            <span class="recruiter-university">
-              UNIVERSITY<br /><small>LIVING</small>
-            </span>
+
+          <div class="event-grid">
+            <figure class="event-item">
+              <img src="assets/Annualfnctn.png" alt="Annual function celebration" />
+              <figcaption class="event-caption">Annual function</figcaption>
+            </figure>
+            <figure class="event-item">
+              <img src="assets/Fest.png" alt="Cultural programme on stage" />
+              <figcaption class="event-caption">Cultural programme</figcaption>
+            </figure>
+            <figure class="event-item">
+              <img src="assets/SportsDay.png" alt="Annual sports day" />
+              <figcaption class="event-caption">Annual Sports day</figcaption>
+            </figure>
+            <figure class="event-item">
+              <img src="assets/Football.png" alt="Football match" />
+              <figcaption class="event-caption">Inter Department Football match</figcaption>
+            </figure>
+            <figure class="event-item">
+              <img src="assets/AtheleticMeet.png" alt="Athletics meet" />
+              <figcaption class="event-caption">Inter Department Athletics meet</figcaption>
+            </figure>
+            <figure class="event-item">
+              <img src="assets/Prizedistribution.png" alt="Prize distribution" />
+              <figcaption class="event-caption">Prize distribution</figcaption>
+            </figure>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- END: PlacementRecruiters -->
+      </section>
+      <!-- END: EventsAndSportsGallery -->
 
-    <!-- BEGIN: AlumniSpotlight -->
-    <section class="section section-white text-center">
-      <div class="container">
-        <span class="eyebrow">OUR PRIDE</span>
-        <h2 class="section-title mb-2">PAL College alumni out in the world.</h2>
-        <p class="alumni-subtitle">
-          Profiles featured by the college, alongside a community of more than 12,000 alumni.
-        </p>
 
-        <div class="alumni-grid">
-          <article class="alumni-card">
-            <div class="alumni-avatar">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDWG9-xqZCNWqK8bg6b4CiVIou7SNkyH1LgJ1pOwwtwLVNGW6b_EqeuKEWPVqmd91AlGcW0ZlBOQ7WPfwuGB2hHUdrZvdDvmgiabHpsDdAMoJj_4yA_2CR_maG-GFbMgBWdmy7FszGNXfX_eBxsTQ-T3Z6UgwZCMvl-4DS_UQvxvgSop9yJBbmAyjiUswNfud9e5TUSaRND_BHSEWC64kK8eDH-l-ZrRV8V3-47cI"
-                alt="Alumni portrait"
-              />
-            </div>
-            <span class="alumni-role">Front Office Executive</span>
-            <span class="alumni-company">RAMADA</span>
-          </article>
 
-          <article class="alumni-card">
-            <div class="alumni-avatar">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsl0N_JIBTPtq3NqW5rMOIH2gnOsSKJdQTF7sM2JEBgPrH8ILrJMT3ZsI9djPX8mawEfUM61NS-QloGSef4J8ul4V4o6_3rJVqyMcHmnX_uvjvVKXArzVA6iPi01uHBHglPjWzzk_FnbJDPqriU5md7zqrxN3stXOAc0I03o1uMlryYfH2HCCRW2NSno0fCn8h4oRuA9UIivYnC04wzlL4esopNy5HanF2z1LPY6g"
-                alt="Alumni portrait"
-              />
-            </div>
-            <span class="alumni-role">Finance Analyst</span>
-            <span class="alumni-company">AMERICAN EXPRESS</span>
-          </article>
-
-          <article class="alumni-card">
-            <div class="alumni-avatar">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3PfyUFOo8xp9n9nJwIPN9XRdRlLK2AaxUd9OSdcrDHPGg7wWyjn2zzW9gTR233uehwOb_98Mh8WxLenUKM8FuWqQCStS0Xv-MMJS8EeWQ0S6EAVB5S4lwOWSXkAx8pS8W8jmvn66Wsmfd4Q-PH4rrzWAt2O3xYQ-2_bF89SZmXe_9Xd14gQIQTnBrqVKdmeYKRDmOlTBTHiR8hfKKvKjKpCxUS_CI2gfhQMPHt7s"
-                alt="Alumni portrait"
-              />
-            </div>
-            <span class="alumni-role">Software Developer</span>
-            <span class="alumni-company">RUBICO TECH</span>
-          </article>
-
-          <article class="alumni-card">
-            <div class="alumni-avatar">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAERGZ3wpd-w8fDJR8X245qC0wDmbmS3y9q5Q2ePs1jtN7S0Fi5u-s0G3rvsdcFwv7izNWZZhxoS6tTBTAVYVD5d_UHBHM7WbhvshF_JW8p-60seyxj7ad_F6EAnxpAtFAKlhwrO69MKBHJlJKn-qwP463w7HdoulQtwwfBelDMr-y180RPjMqGduKBLHYRGklELwAml507MLHuSw15bIlRx0hdKFi4XdPWmXUj_gs"
-                alt="Alumni portrait"
-              />
-            </div>
-            <span class="alumni-role">HR Specialist</span>
-            <span class="alumni-company">AMAZON</span>
-          </article>
-        </div>
-      </div>
-    </section>
-    <!-- END: AlumniSpotlight -->
-
-    <!-- BEGIN: HaldwaniCampusLocation -->
-    <section class="location-section">
-      <div class="container">
-        <div class="location-grid">
-          <div class="location-intro">
-            <span class="eyebrow eyebrow-gold">COME AND SEE FOR YOURSELF</span>
-            <h2>Meet us in Haldwani.</h2>
-            <p>
-              Visit campus, meet faculty and bring your questions. Call ahead so the admissions team
-              can help plan your visit.
-            </p>
-            <a class="btn btn-gold btn-sm" href="#enquiry-form">Ask about a campus visit</a>
-          </div>
-
-          <div class="location-cards">
-            <div class="location-card">
-              <h3>ADDRESS</h3>
+      <!-- BEGIN: HaldwaniCampusLocation -->
+      <section class="location-section">
+        <div class="container">
+          <div class="location-grid">
+            <div class="location-intro">
+              <span class="eyebrow eyebrow-gold"
+                >COME AND SEE FOR YOURSELF</span
+              >
+              <h2>Meet us in Haldwani.</h2>
               <p>
-                R.T.O. Road, Kusumkhera<br />
-                Haldwani, Nainital<br />
-                Uttarakhand 263139
+                Visit campus, meet faculty and bring your questions. Call ahead
+                so the admissions team can help plan your visit.
               </p>
+              <a class="btn btn-gold btn-sm" href="#enquiry-form"
+                >Ask about a campus visit</a
+              >
             </div>
 
-            <div class="location-card">
-              <h3>ADMISSIONS CONTACT</h3>
-              <p class="contact-lines">
-                Helpline: <a href="tel:+916395054442">+91 63950 54442</a><br />
-                Email: <a href="mailto:admission@palcollege.ac.in">admission@palcollege.ac.in</a>
-              </p>
-              <p class="bus-note">
-                College bus routes available across Haldwani, Kathgodam, Rudrapur and Lalkuan.
-              </p>
+            <div class="location-cards">
+              <div class="location-card">
+                <h3>ADDRESS</h3>
+                <p>
+                  R.T.O. Road, Kusumkhera<br />
+                  Haldwani, Nainital<br />
+                  Uttarakhand 263139
+                </p>
+              </div>
+
+              <div class="location-card">
+                <h3>ADMISSIONS CONTACT</h3>
+                <p class="contact-lines">
+                  Helpline: <a href="tel:+916395054442">+91 63950 54442</a
+                  ><br />
+                  Email:
+                  <a href="mailto:admission@palcollege.ac.in"
+                    >admission@palcollege.ac.in</a
+                  >
+                </p>
+                <p class="bus-note">
+                  College bus routes available across Haldwani, Kathgodam,
+                  Rudrapur and Lalkuan.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- END: HaldwaniCampusLocation -->
+      </section>
+      <!-- END: HaldwaniCampusLocation -->
 
-    <!-- BEGIN: FAQSection -->
-    <section class="section section-white border-top-indigo" id="faq">
-      <div class="container container-narrow">
-        <div class="faq-header">
-          <span class="eyebrow">QUESTIONS, ANSWERED</span>
-          <h2 class="section-title">Frequently Asked Questions</h2>
-          <p class="faq-subtitle">Quick answers to help you take the next step with confidence.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>
-              <span>Which university is PAL College affiliated with?</span>
-              <span class="faq-plus">+</span>
-            </summary>
-            <p class="faq-answer">
-              PAL College of Technology &amp; Management is affiliated with Kumaun University,
-              Nainital, and approved by government regulatory councils for professional education in
-              Uttarakhand.
+      <!-- BEGIN: FAQSection -->
+      <section class="section section-white border-top-indigo" id="faq">
+        <div class="container container-narrow">
+          <div class="faq-header">
+            <span class="eyebrow">QUESTIONS, ANSWERED</span>
+            <h2 class="section-title" data-i18n="faq_title">
+              Frequently Asked Questions
+            </h2>
+            <p class="faq-subtitle">
+              Quick answers to help you take the next step with confidence.
             </p>
-          </details>
+          </div>
 
-          <details class="faq-item">
-            <summary>
-              <span>What is the eligibility for 2027 admission?</span>
-              <span class="faq-plus">+</span>
-            </summary>
-            <p class="faq-answer">
-              For undergraduate programmes like BCA, BBA, B.Com, and BHM, candidates must have passed
-              10+2 with a minimum of 45% marks from a recognized board. B.Sc Biotech requires 10+2
-              with PCB (45%). B.Ed requires a graduation degree with 50%.
-            </p>
-          </details>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                <span>Which university is PCTM  affiliated with?</span>
+                <span class="faq-plus">+</span>
+              </summary>
+              <p class="faq-answer">
+                PCTM  of Technology &amp; Management is affiliated with
+                Kumaun University, Nainital, and approved by government
+                regulatory councils for professional education in Uttarakhand.
+              </p>
+            </details>
 
-          <details class="faq-item">
-            <summary>
-              <span>How do I apply for admission?</span>
-              <span class="faq-plus">+</span>
-            </summary>
-            <p class="faq-answer">
-              You can fill out the callback request form on this page, connect via WhatsApp helpline
-              (+91 63950 54442), or visit the college campus in Kusumkhera, Haldwani directly with
-              academic credentials.
-            </p>
-          </details>
+            <details class="faq-item">
+              <summary>
+                <span>What is the eligibility for 2027 admission?</span>
+                <span class="faq-plus">+</span>
+              </summary>
+              <p class="faq-answer">
+                For undergraduate programmes like BCA, BBA, B.Com, and BHM,
+                candidates must have passed 10+2 with a minimum of 45% marks
+                from a recognized board. B.Sc Biotech requires 10+2 with PCB
+                (45%). B.Ed requires a graduation degree with 50%.
+              </p>
+            </details>
 
-          <details class="faq-item">
-            <summary>
-              <span>Are scholarships available for students?</span>
-              <span class="faq-plus">+</span>
-            </summary>
-            <p class="faq-answer">
-              Yes, PAL College provides merit-based scholarships according to 12th board marks, as
-              well as concessions for Uttarakhand domicile and special category candidates.
-            </p>
-          </details>
+            <details class="faq-item">
+              <summary>
+                <span>How do I apply for admission?</span>
+                <span class="faq-plus">+</span>
+              </summary>
+              <p class="faq-answer">
+                You can fill out the callback request form on this page, connect
+                via WhatsApp helpline (+91 63950 54442), or visit the college
+                campus in Kusumkhera, Haldwani directly with academic
+                credentials.
+              </p>
+            </details>
 
-          <details class="faq-item">
-            <summary>
-              <span>Does the college provide placement support?</span>
-              <span class="faq-plus">+</span>
-            </summary>
-            <p class="faq-answer">
-              Yes, our dedicated Corporate Relations and Training &amp; Placement Cell provides 100%
-              placement support, mock interviews, industry internships, and campus interviews with
-              leading companies.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-    <!-- END: FAQSection -->
-  </main>
+            <details class="faq-item">
+              <summary>
+                <span>Are scholarships available for students?</span>
+                <span class="faq-plus">+</span>
+              </summary>
+              <p class="faq-answer">
+                Yes, PCTM  provides merit-based scholarships according to
+                12th board marks, as well as concessions for Uttarakhand
+                domicile and special category candidates.
+              </p>
+            </details>
 
-  <!-- BEGIN: MainFooter -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="footer-brand-lockup" href="#">
-            <img
-              src="assets/logo.png"
-              alt="Pal College Logo"
-              class="footer-logo"
-            />
-            <span class="brand-text brand-text-footer">
-              <span class="brand-title">PAL COLLEGE</span>
-              <span class="brand-subtitle">OF TECHNOLOGY &amp; MANAGEMENT</span>
-              <span class="brand-divider" aria-hidden="true"></span>
-              <span class="brand-affiliation">AFFILIATED TO KUMAUN UNIVERSITY &amp; AICTE</span>
-            </span>
-          </a>
-          <p>
-            Learn, grow and take your next step at PAL College in Haldwani. Quality education,
-            modern labs, and career-first curriculum.
-          </p>
-        </div>
-
-        <div>
-          <h4>EXPLORE</h4>
-          <ul class="footer-links">
-            <li><a href="#admissions-process">Admission process</a></li>
-            <li><a href="#courses">Courses &amp; Eligibility</a></li>
-            <li><a href="#campus-life">Campus life</a></li>
-            <li><a href="#enquiry-form">Request a callback</a></li>
-            <li><a href="#careers">Careers</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>CONTACT ADMISSIONS</h4>
-          <p class="footer-phone">+91 63950 54442</p>
-          <p>admission@palcollege.ac.in</p>
-          <p class="footer-address">
-            R.T.O. Road, Kusumkhera, Haldwani, Uttarakhand 263139
-          </p>
-        </div>
-
-        <div>
-          <h4>CAMPUS MAP</h4>
-          <div class="footer-map-card">
-            <p>R.T.O. Road, Kusumkhera, Haldwani</p>
-            <div class="footer-map-preview">Interactive Map View</div>
+            <details class="faq-item">
+              <summary>
+                <span>Does the college provide placement support?</span>
+                <span class="faq-plus">+</span>
+              </summary>
+              <p class="faq-answer">
+                Yes, our dedicated Corporate Relations and Training &amp;
+                Placement Cell provides 100% placement support, mock interviews,
+                industry internships, and campus interviews with leading
+                companies.
+              </p>
+            </details>
           </div>
         </div>
-      </div>
+      </section>
+      <!-- END: FAQSection -->
+    </main>
 
-      <div class="footer-bottom">
-        <p>Affiliated with Kumaun University, Nainital</p>
-        <p>© 2027 PAL College of Technology &amp; Management. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-  <!-- END: MainFooter -->
-
-  <!-- BEGIN: InteractiveWhatsAppChatbot -->
-  <aside class="whatsapp-widget" id="whatsapp-chatbot-widget">
-    <div class="whatsapp-chatbox hidden" id="whatsapp-chatbox">
-      <div class="chatbox-header">
-        <div class="chatbox-agent">
-          <div class="agent-avatar">
-            P
-            <span class="online-dot"></span>
+    <!-- BEGIN: MainFooter -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand-lockup" href="#">
+              <img
+                src="assets/logo.png"
+                alt="PCTM  Logo"
+                class="footer-logo"
+              />
+            </a>
+            <p>
+              Learn, grow and take your next step at PCTM  in Haldwani.
+              Quality education, modern labs, and career-first curriculum.
+            </p>
           </div>
+
           <div>
-            <h4>
-              PAL Admissions Team
-              <svg class="verified-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path>
-              </svg>
-            </h4>
-            <p>Typically replies instantly</p>
+            <h4>EXPLORE</h4>
+            <ul class="footer-links">
+              <li><a href="#admissions-process">Admission process</a></li>
+              <li><a href="#courses">Courses &amp; Eligibility</a></li>
+              <li><a href="#campus-life">Campus life</a></li>
+              <li><a href="#enquiry-form">Request a callback</a></li>
+              <li><a href="#careers">Careers</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>CONTACT ADMISSIONS</h4>
+            <p class="footer-phone">+91 63950 54442</p>
+            <p>admission@palcollege.ac.in</p>
+            <p class="footer-address">
+              R.T.O. Road, Kusumkhera, Haldwani, Uttarakhand 263139
+            </p>
+          </div>
+
+          <div>
+            <h4>CAMPUS MAP</h4>
+            <div class="footer-map-card">
+              <p>R.T.O. Road, Kusumkhera, Haldwani</p>
+              <div class="footer-map-preview">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d55725.08319323854!2d79.3975102!3d29.1994936!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a09b59d7520117%3A0x573f003e636ebcf5!2sPal%20College%20of%20Technology%20%26%20Management!5e0!3m2!1sen!2sin!4v1798517755124!5m2!1sen!2sin" 
+                width="600" 
+                height="450" 
+                style="border:0;"
+                 allowfullscreen="" 
+                 loading="lazy" 
+                 referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+              </div>
+            </div>
           </div>
         </div>
-        <button
-          type="button"
-          class="chatbox-close"
-          aria-label="Close Chat"
-          id="whatsapp-close-btn"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path
-              d="M6 18L18 6M6 6l12 12"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-            ></path>
-          </svg>
-        </button>
-      </div>
 
-      <div class="chatbox-body">
-        <div class="chat-bubble chat-bubble-tail">
-          <p class="bubble-author">Counselor Megha</p>
+        <div class="footer-bottom">
+          <p>Affiliated with Kumaun University, Nainital</p>
           <p>
-            👋 Hello! Welcome to <strong>PAL College of Technology &amp; Management</strong>,
-            Haldwani.
+            © 2027 PCTM  of Technology &amp; Management. All rights
+            reserved.
           </p>
-          <span class="bubble-time">Just now</span>
+        </div>
+      </div>
+    </footer>
+    <!-- END: MainFooter -->
+
+    <!-- BEGIN: InteractiveWhatsAppChatbot -->
+    <aside class="whatsapp-widget" id="whatsapp-chatbot-widget">
+      <div class="whatsapp-chatbox hidden" id="whatsapp-chatbox">
+        <div class="chatbox-header">
+          <div class="chatbox-agent">
+            <div class="agent-avatar">
+              P
+              <span class="online-dot"></span>
+            </div>
+            <div>
+              <h4>
+                PAL Admissions Team
+                <svg
+                  class="verified-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                  ></path>
+                </svg>
+              </h4>
+              <p>Typically replies instantly</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="chatbox-close"
+            aria-label="Close Chat"
+            id="whatsapp-close-btn"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 18L18 6M6 6l12 12"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+          </button>
         </div>
 
-        <div class="chat-bubble">
-          <p>
-            Looking for 2027 Admissions, Course fee details, or Eligibility for BCA, BBA, B.Sc
-            Biotech, B.Ed, or BHM?
-          </p>
-          <span class="bubble-time">Just now</span>
+        <div class="chatbox-body">
+          <div class="chat-bubble chat-bubble-tail">
+            <p class="bubble-author">Counselor Megha</p>
+            <p>
+              👋 Hello! Welcome to
+              <strong>PCTM  of Technology &amp; Management</strong>,
+              Haldwani.
+            </p>
+            <span class="bubble-time">Just now</span>
+          </div>
+
+          <div class="chat-bubble">
+            <p>
+              Looking for 2027 Admissions, Course fee details, or Eligibility
+              for BCA, BBA, B.Sc Biotech, B.Ed, or BHM?
+            </p>
+            <span class="bubble-time">Just now</span>
+          </div>
+
+          <div class="quick-questions">
+            <span class="quick-label">QUICK QUESTIONS:</span>
+            <button
+              type="button"
+              class="quick-chip"
+              data-whatsapp-topic="Course Fee & Eligibility"
+            >
+              👉 Course Fee &amp; Eligibility
+            </button>
+            <button
+              type="button"
+              class="quick-chip"
+              data-whatsapp-topic="Direct Admission Process 2027"
+            >
+              👉 Direct Admission 2027
+            </button>
+            <button
+              type="button"
+              class="quick-chip"
+              data-whatsapp-topic="Schedule Campus Visit at Haldwani"
+            >
+              👉 Schedule Campus Visit
+            </button>
+          </div>
         </div>
 
-        <div class="quick-questions">
-          <span class="quick-label">QUICK QUESTIONS:</span>
-          <button
-            type="button"
-            class="quick-chip"
-            data-whatsapp-topic="Course Fee & Eligibility"
+        <div class="chatbox-footer">
+          <a
+            class="btn-whatsapp-start"
+            href="https://wa.me/916395054442?text=Hi%2C%20I%20am%20interested%20in%20PAL%20College%202027%20Admissions"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            👉 Course Fee &amp; Eligibility
-          </button>
-          <button
-            type="button"
-            class="quick-chip"
-            data-whatsapp-topic="Direct Admission Process 2027"
-          >
-            👉 Direct Admission 2027
-          </button>
-          <button
-            type="button"
-            class="quick-chip"
-            data-whatsapp-topic="Schedule Campus Visit at Haldwani"
-          >
-            👉 Schedule Campus Visit
-          </button>
+            <svg class="wa-icon-md" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.145-.537-1.745-.722-2.871-2.483-2.958-2.6-.087-.116-.708-.941-.708-1.794s.448-1.273.607-1.446c.159-.174.346-.217.462-.217l.332.007c.101.005.246-.039.376.275.145.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.174.45 1.034 1.157 1.663.91.808 1.677 1.057 1.914 1.173.237.116.376.101.516-.058.14-.159.601-.701.761-.941.159-.24.318-.202.535-.116.217.087 1.373.647 1.609.765.236.118.393.176.451.275.058.099.058.572-.086.977z"
+              ></path>
+            </svg>
+            Start Chat on WhatsApp ↗
+          </a>
         </div>
       </div>
 
-      <div class="chatbox-footer">
-        <a
-          class="btn-whatsapp-start"
-          href="https://wa.me/916395054442?text=Hi%2C%20I%20am%20interested%20in%20PAL%20College%202027%20Admissions"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg class="wa-icon-md" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.145-.537-1.745-.722-2.871-2.483-2.958-2.6-.087-.116-.708-.941-.708-1.794s.448-1.273.607-1.446c.159-.174.346-.217.462-.217l.332.007c.101.005.246-.039.376.275.145.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.174.45 1.034 1.157 1.663.91.808 1.677 1.057 1.914 1.173.237.116.376.101.516-.058.14-.159.601-.701.761-.941.159-.24.318-.202.535-.116.217.087 1.373.647 1.609.765.236.118.393.176.451.275.058.099.058.572-.086.977z"
-            ></path>
-          </svg>
-          Start Chat on WhatsApp ↗
-        </a>
-      </div>
-    </div>
+      <button
+        type="button"
+        class="whatsapp-toggle-btn"
+        id="whatsapp-toggle-btn"
+        aria-label="Open Admissions WhatsApp Chat"
+        aria-expanded="false"
+      >
+        <svg class="wa-icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.145-.537-1.745-.722-2.871-2.483-2.958-2.6-.087-.116-.708-.941-.708-1.794s.448-1.273.607-1.446c.159-.174.346-.217.462-.217l.332.007c.101.005.246-.039.376.275.145.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.174.45 1.034 1.157 1.663.91.808 1.677 1.057 1.914 1.173.237.116.376.101.516-.058.14-.159.601-.701.761-.941.159-.24.318-.202.535-.116.217.087 1.373.647 1.609.765.236.118.393.176.451.275.058.099.058.572-.086.977z"
+          ></path>
+        </svg>
+        <span class="toggle-label">Chat with Admissions</span>
+      </button>
+    </aside>
+    <!-- END: InteractiveWhatsAppChatbot -->
 
-    <button
-      type="button"
-      class="whatsapp-toggle-btn"
-      id="whatsapp-toggle-btn"
-      aria-label="Open Admissions WhatsApp Chat"
-      aria-expanded="false"
-    >
-      <svg class="wa-icon-lg" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.182 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.145-.537-1.745-.722-2.871-2.483-2.958-2.6-.087-.116-.708-.941-.708-1.794s.448-1.273.607-1.446c.159-.174.346-.217.462-.217l.332.007c.101.005.246-.039.376.275.145.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.174.45 1.034 1.157 1.663.91.808 1.677 1.057 1.914 1.173.237.116.376.101.516-.058.14-.159.601-.701.761-.941.159-.24.318-.202.535-.116.217.087 1.373.647 1.609.765.236.118.393.176.451.275.058.099.058.572-.086.977z"
-        ></path>
-      </svg>
-      <span class="toggle-label">Chat with Admissions</span>
-    </button>
-  </aside>
-  <!-- END: InteractiveWhatsAppChatbot -->
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.partner-tab');
+      var cards = document.querySelectorAll('.partner-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var sector = tab.getAttribute('data-sector');
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          cards.forEach(function (c) {
+            c.hidden = !(sector === 'all' || c.getAttribute('data-sector') === sector);
+          });
+        });
+      });
+    })();
+  </script>
+  </body>
 </html>
