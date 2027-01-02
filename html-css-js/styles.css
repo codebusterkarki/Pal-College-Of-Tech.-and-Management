@@ -1,10 +1,10 @@
 /* =========================================================
    PAL College of Technology & Management - Stylesheet
-   Brand Palette: Navy (#2f3195) & Gold (#feba55)
+   Brand Palette: Navy (#132f70) & Gold (#feba55)
    ========================================================= */
 
    :root {
-    --navy: #2f3195;
+    --navy: #132f70;
     --deep-navy: #23257a;
     --dark-navy: #191b5c;
     --darkest-navy: #121448;
@@ -327,7 +327,7 @@
     display: none;
     align-items: center;
     gap: 1.5rem;
-    font-size: 0.875rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     color: var(--slate-600);
   }
@@ -397,7 +397,7 @@
   
   .mobile-nav-inner a {
     padding: 0.65rem 0.25rem;
-    font-size: 0.9375rem;
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--slate-700);
     border-bottom: 1px solid var(--slate-100);
@@ -501,16 +501,16 @@
     background:
       linear-gradient(
         to right,
-        rgba(47, 49, 149, 0.95) 0%,
-        rgba(47, 49, 149, 0.85) 45%,
-        rgba(47, 49, 149, 0.25) 75%,
+        rgba(19, 47, 112, 0.95) 0%,
+        rgba(19, 47, 112, 0.85) 45%,
+        rgba(19, 47, 112, 0.25) 75%,
         rgba(150, 151, 203, 0.1) 100%
       ),
       linear-gradient(
-        rgba(47, 49, 149, 0.7) 0%,
+        rgba(19, 47, 112, 0.7) 0%,
         transparent 80%,
         transparent 80%,
-        rgba(47, 49, 149, 0.8) 100%
+        rgba(19, 47, 112, 0.8) 100%
       );
   }
   
@@ -519,9 +519,9 @@
   @media (max-width: 1023px) {
     .hero-overlay {
       background: linear-gradient(
-        rgba(47, 49, 149, 0.9) 0%,
-        rgba(47, 49, 149, 0.8) 50%,
-        rgba(47, 49, 149, 0.92) 100%
+        rgba(19, 47, 112, 0.9) 0%,
+        rgba(19, 47, 112, 0.8) 50%,
+        rgba(19, 47, 112, 0.92) 100%
       );
     }
   }
@@ -792,7 +792,7 @@
   .form-group select:focus,
   .form-group textarea:focus {
     border-color: var(--navy);
-    box-shadow: 0 0 0 2px rgba(47, 49, 149, 0.2);
+    box-shadow: 0 0 0 2px rgba(19, 47, 112, 0.2);
   }
   
   .phone-input-wrap {
@@ -1004,7 +1004,7 @@
   }
   
   .step-card:hover {
-    border-color: rgba(47, 49, 149, 0.4);
+    border-color: rgba(19, 47, 112, 0.4);
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
   }
   
@@ -1100,7 +1100,7 @@
     position: absolute;
     top: 0.75rem;
     left: 0.75rem;
-    background-color: rgba(47, 49, 149, 0.95);
+    background-color: rgba(19, 47, 112, 0.95);
     color: #ffffff;
     font-size: 0.625rem;
     font-weight: 700;
@@ -1268,7 +1268,7 @@
     position: absolute;
     bottom: 1rem;
     left: 1rem;
-    background-color: rgba(47, 49, 149, 0.9);
+    background-color: rgba(19, 47, 112, 0.9);
     backdrop-filter: blur(4px);
     color: #ffffff;
     padding: 0.375rem 0.75rem;
@@ -1564,7 +1564,7 @@
     position: absolute;
     bottom: 0.5rem;
     left: 0.5rem;
-    background-color: rgba(47, 49, 149, 0.9);
+    background-color: rgba(19, 47, 112, 0.9);
     backdrop-filter: blur(4px);
     color: #ffffff;
     padding: 0.125rem 0.5rem;
@@ -1786,7 +1786,7 @@
   }
   
   .faq-item:hover {
-    border-color: rgba(47, 49, 149, 0.4);
+    border-color: rgba(19, 47, 112, 0.4);
   }
   
   .faq-item summary {
@@ -1936,7 +1936,7 @@
   .footer-map-card {
     background-color: rgba(255, 255, 255, 0.1);
     padding: 0.75rem;
-    border-radius: 0.5rem;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.15);
     font-size: 0.6875rem;
     color: var(--indigo-100);
@@ -1959,7 +1959,7 @@
     height: 14rem;
     overflow: hidden;
     background-color: #1e1b4b;
-    border-radius: 0.25rem;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
   
@@ -2278,10 +2278,10 @@ body.modal-open {
 
 .lang-card {
   width: 100%;
-  max-width: 28rem;
+  max-width: 36rem;
   background: #ffffff;
   border-radius: 1rem;
-  padding: 1.75rem;
+  padding: 2.25rem;
   border-top: 4px solid var(--gold);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
 }
@@ -2290,7 +2290,7 @@ body.modal-open {
   margin: 0 0 1.25rem;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 1.5rem;
+  font-size: 2rem;
   line-height: 1.2;
   color: var(--navy);
 }
@@ -2298,7 +2298,7 @@ body.modal-open {
 .lang-title small {
   display: block;
   margin-top: 0.25rem;
-  font-size: 1rem;
+  font-size: 1.25rem;
   color: var(--slate-500);
 }
 
@@ -2309,13 +2309,13 @@ body.modal-open {
 }
 
 .lang-option {
-  padding: 1rem;
+  padding: 1.25rem;
   border-radius: 0.75rem;
   border: 2px solid var(--indigo-200);
   background: #ffffff;
   color: var(--navy);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -2328,7 +2328,7 @@ body.modal-open {
 .lang-label {
   display: block;
   margin: 1rem 0 0.25rem;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--slate-700);
 }
@@ -2338,7 +2338,7 @@ body.modal-open {
   padding: 0.6rem 0.75rem;
   border-radius: 0.5rem;
   border: 1px solid var(--slate-300);
-  font-size: 0.875rem;
+  font-size: 1.05rem;
   background: #ffffff;
   color: var(--slate-700);
 }
@@ -2410,7 +2410,7 @@ html[lang="hi"] .hero-title {
 .ach-block + .ach-block { margin-top: 3.5rem; }
 .ach-title, .ach-logo-title {
   margin: 0 0 2rem; text-align: center; font-family: "Times New Roman", Times, serif;
-  font-size: 2rem; font-weight: 700; color: var(--navy, #2f3195);
+  font-size: 2rem; font-weight: 700; color: var(--navy, #132f70);
 }
 .ach-title em { font-style: normal; color: #b98015; }
 .ach-logo-title { position: relative; padding-bottom: 0.6rem; }
@@ -2437,16 +2437,16 @@ html[lang="hi"] .hero-title {
 }
 .ach-photo { position: relative; height: 200px; background: #f6f2f8; overflow: hidden; }
 .ach-shape { position: absolute; display: block; transform: skewX(-12deg); }
-.ach-shape-blue-l { left: -18px; top: 26px; bottom: 0; width: 60px; background: #2f3195; }
+.ach-shape-blue-l { left: -18px; top: 26px; bottom: 0; width: 60px; background: #132f70; }
 .ach-shape-gold { left: 22px; right: 22px; top: 12px; bottom: 0; background: #feba55; border-radius: 6px 6px 0 0; }
-.ach-shape-blue-r { right: -16px; top: 40px; bottom: 0; width: 52px; background: #2f3195; }
+.ach-shape-blue-r { right: -16px; top: 40px; bottom: 0; width: 52px; background: #132f70; }
 .ach-photo img {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 1;
   width: 150px; height: 178px; object-fit: cover; object-position: top; display: block;
-  border: 2px solid #fff; border-bottom: 0; border-radius: 8px 8px 0 0; background: #2f3195;
+  border: 2px solid #fff; border-bottom: 0; border-radius: 8px 8px 0 0; background: #132f70;
 }
 .ach-body { padding: 0.9rem 1rem 0.9rem; display: grid; grid-template-columns: 1fr auto; column-gap: 0.75rem; row-gap: 0.2rem; align-items: center; align-content: start; flex: 1; }
-.ach-name { grid-column: 1 / -1; margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.1rem; color: var(--navy, #2f3195); }
+.ach-name { grid-column: 1 / -1; margin: 0; font-family: "Times New Roman", Times, serif; font-size: 1.1rem; color: var(--navy, #132f70); }
 .ach-prog { grid-column: 1; margin: 0; font-size: 0.85rem; color: #475569; }
 .ach-pkg { grid-column: 1; margin: 0.1rem 0 0; font-size: 1.5rem; font-weight: 700; color: #b98015; }
 .ach-logo {
@@ -2574,7 +2574,7 @@ h4,
   position: absolute;
   bottom: 0.75rem;
   left: 0.75rem;
-  background-color: rgba(47, 49, 149, 0.9);
+  background-color: rgba(19, 47, 112, 0.9);
   backdrop-filter: blur(4px);
   color: #ffffff;
   padding: 0.25rem 0.75rem;
@@ -2582,4 +2582,113 @@ h4,
   font-size: 0.75rem;
   font-weight: 500;
   border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* =========================================================
+   Achiever card redesign: poster style
+   (later rules override the earlier achiever card rules)
+   ========================================================= */
+.ach-card {
+  flex: 0 0 250px;
+  background: #132f70;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(19, 47, 112, 0.25);
+}
+
+.ach-photo {
+  height: 230px;
+  background: url("assets/placement-campus.jpg") center / cover no-repeat;
+}
+
+/* Gold circle behind the photo, with a navy circle inside it */
+.ach-shape-blue-l,
+.ach-shape-blue-r {
+  display: none;
+}
+
+.ach-shape-gold {
+  left: 50%;
+  right: auto;
+  top: 8px;
+  bottom: auto;
+  width: 190px;
+  height: 190px;
+  margin-left: -95px;
+  border-radius: 50%;
+  background: #feba55;
+  transform: none;
+}
+
+.ach-photo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 26px;
+  width: 158px;
+  height: 158px;
+  margin-left: -79px;
+  border-radius: 50%;
+  background: #132f70;
+  z-index: 0;
+}
+
+.ach-photo img {
+  width: 160px;
+  height: 190px;
+  border: 3px solid #ffffff;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #132f70;
+}
+
+/* Navy info panel under the photo */
+.ach-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem 1.1rem;
+  background: #132f70;
+  color: #ffffff;
+}
+
+.ach-name {
+  font-family: Roboto, "Noto Sans Devanagari", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ach-prog {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #c7d2fe;
+}
+
+/* Package shown as a gold pill */
+.ach-pkg {
+  margin: 0.45rem 0 0;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  background: #feba55;
+  color: #132f70;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Company logo on a white tag so it shows on the navy panel */
+.ach-logo {
+  margin: 0.6rem 0 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  background: #ffffff;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.ach-logo img {
+  max-height: 30px;
+  max-width: 110px;
 }
